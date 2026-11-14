@@ -1,3 +1,5 @@
+## [kugelaudio-dart-sdk-v0.2.0](https://github.com/Kugelaudio/KugelAudio/compare/dart-sdk-v0.1.2...dart-sdk-v0.2.0) (2026-11-14)
+
 ## [kugelaudio-dart-sdk-v0.1.2](https://github.com/Kugelaudio/KugelAudio/compare/dart-sdk-v0.1.1...dart-sdk-v0.1.2) (2026-10-25)
 
 ## [kugelaudio-dart-sdk-v0.1.1](https://github.com/Kugelaudio/KugelAudio/compare/dart-sdk-v0.1.0...dart-sdk-v0.1.1) (2026-10-18)
