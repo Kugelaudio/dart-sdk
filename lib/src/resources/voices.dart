@@ -40,7 +40,9 @@ class VoicesResource {
       'limit': '$limit',
       'offset': '$offset',
       if (language != null && language.isNotEmpty) 'language': language,
-      if (includePublic) 'include_public': 'true',
+      // Always sent: the server's default is true, so omitting it for false
+      // listed the public catalog anyway (ENG-1571).
+      'include_public': '$includePublic',
     };
     final json = await _transport.json('GET', '/v1/voices', query: query);
     return VoiceListResponse.fromJson(asJsonMap(json));

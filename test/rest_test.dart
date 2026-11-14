@@ -67,8 +67,7 @@ void main() {
         'include_public': 'true',
       });
       await client.voices.list(includePublic: false);
-      expect(
-          seen.last.url.queryParameters.containsKey('include_public'), isFalse);
+      expect(seen.last.url.queryParameters['include_public'], 'false');
     });
 
     test('create sends metadata, consent and reference files', () async {
