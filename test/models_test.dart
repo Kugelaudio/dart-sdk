@@ -147,6 +147,71 @@ void main() {
       expect(SessionUsage.fromFrame({'final': true}), isNull);
     });
 
+    test('word timestamps carry original offsets and the frame texts', () {
+      final stamps = parseWordTimestamps(
+        [
+          {
+            'word': 'twelve',
+            'start_ms': 0,
+            'end_ms': 300,
+            'char_start': 6,
+            'char_end': 12,
+            'original_char_start': 6,
+            'original_char_end': 12,
+          },
+        ],
+        text: 'About twelve thousand visitors.',
+        originalText: 'About 12,000 visitors.',
+      );
+      final w = stamps.single;
+      expect(w.originalCharStart, 6);
+      expect(w.originalCharEnd, 12);
+      expect(w.text, 'About twelve thousand visitors.');
+      expect(w.originalText, 'About 12,000 visitors.');
+      final from = w.originalCharStart!;
+      expect(w.originalText!.substring(from, w.originalCharEnd!), '12,000');
+      expect(w.toJson()['original_char_start'], 6);
+    });
+
+    test('original offsets count code points after an emoji', () {
+      final w = parseWordTimestamps(
+        [
+          {
+            'word': 'twelve',
+            'start_ms': 0,
+            'end_ms': 300,
+            'char_start': 2,
+            'char_end': 8,
+            'original_char_start': 2,
+            'original_char_end': 8,
+          },
+        ],
+        text: '\u{1F600} twelve visitors.',
+        originalText: '\u{1F600} 12,000 visitors.',
+      ).single;
+      final points = w.originalText!.runes.toList();
+      final from = w.originalCharStart!;
+      final to = w.originalCharEnd!;
+      expect(String.fromCharCodes(points.sublist(from, to)), '12,000');
+    });
+
+    test('word timestamps from an older server leave the new fields null', () {
+      final w = parseWordTimestamps([
+        {
+          'word': 'Hi',
+          'start_ms': 0,
+          'end_ms': 50,
+          'char_start': 0,
+          'char_end': 2
+        },
+      ]).single;
+      expect(w.originalCharStart, isNull);
+      expect(w.originalCharEnd, isNull);
+      expect(w.text, isNull);
+      expect(w.originalText, isNull);
+      expect(w.toJson().containsKey('original_char_start'), isFalse);
+    });
+
     test('final stats parse with usage', () {
       final stats = GenerationStats.fromJson({
         'final': true,

@@ -456,7 +456,11 @@ class MultiContextSession {
       if (!_audio.isClosed) _audio.add(chunk);
     }
     if (frame['word_timestamps'] != null && contextId != null) {
-      final stamps = parseWordTimestamps(frame['word_timestamps']);
+      final stamps = parseWordTimestamps(
+        frame['word_timestamps'],
+        text: optString(frame, 'text'),
+        originalText: optString(frame, 'original_text'),
+      );
       ctx?.lastStamps = stamps;
       if (!_stampEvents.isClosed) {
         _stampEvents.add(ContextWordTimestamps(contextId, stamps));

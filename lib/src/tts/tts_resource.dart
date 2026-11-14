@@ -426,7 +426,11 @@ class _Request {
       _controller.add(chunk);
     }
     if (frame['word_timestamps'] != null) {
-      final stamps = parseWordTimestamps(frame['word_timestamps']);
+      final stamps = parseWordTimestamps(
+        frame['word_timestamps'],
+        text: optString(frame, 'text'),
+        originalText: optString(frame, 'original_text'),
+      );
       _stamps.addAll(stamps);
       _onStamps?.call(stamps);
     }

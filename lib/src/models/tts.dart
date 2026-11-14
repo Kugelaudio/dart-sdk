@@ -25,16 +25,30 @@ class WordTimestamp {
     required this.charStart,
     required this.charEnd,
     this.score = 1.0,
+    this.originalCharStart,
+    this.originalCharEnd,
+    this.text,
+    this.originalText,
   });
 
-  /// Parses an entry of a `word_timestamps` frame.
-  factory WordTimestamp.fromJson(JsonMap json) => WordTimestamp(
+  /// Parses an entry of a `word_timestamps` frame. [text] and [originalText]
+  /// are the frame's own fields, which every word of the frame carries.
+  factory WordTimestamp.fromJson(
+    JsonMap json, {
+    String? text,
+    String? originalText,
+  }) =>
+      WordTimestamp(
         word: reqString(json, 'word'),
         startMs: reqInt(json, 'start_ms'),
         endMs: reqInt(json, 'end_ms'),
         charStart: reqInt(json, 'char_start'),
         charEnd: reqInt(json, 'char_end'),
         score: optDouble(json, 'score') ?? 1.0,
+        originalCharStart: optInt(json, 'original_char_start'),
+        originalCharEnd: optInt(json, 'original_char_end'),
+        text: text,
+        originalText: originalText,
       );
 
   /// The word.
@@ -46,14 +60,30 @@ class WordTimestamp {
   /// End in milliseconds.
   final int endMs;
 
-  /// Index of the word's first character in the input text.
+  /// Index of the word's first character in [text], the spoken text. All
+  /// offsets count Unicode code points (`String.runes`), not UTF-16 units.
   final int charStart;
 
-  /// Index after the word's last character.
+  /// Index after the word's last character in [text].
   final int charEnd;
 
   /// Compatibility field, currently always 1.0.
   final double score;
+
+  /// Index in [originalText] of the first character of the words this word
+  /// speaks; `null` when the server does not send it.
+  final int? originalCharStart;
+
+  /// Index in [originalText] after the last character of those words; `null`
+  /// when the server does not send it.
+  final int? originalCharEnd;
+
+  /// The text the chunk spoke, after normalization (the frame's `text`).
+  final String? text;
+
+  /// The part of your text the chunk spoke, before normalization (the
+  /// frame's `original_text`).
+  final String? originalText;
 
   /// Duration of the word in milliseconds.
   int get durationMs => endMs - startMs;
@@ -66,13 +96,27 @@ class WordTimestamp {
         'char_start': charStart,
         'char_end': charEnd,
         'score': score,
+        if (originalCharStart != null) 'original_char_start': originalCharStart,
+        if (originalCharEnd != null) 'original_char_end': originalCharEnd,
+        if (text != null) 'text': text,
+        if (originalText != null) 'original_text': originalText,
       };
 }
 
-/// Parses a `word_timestamps` frame field.
-List<WordTimestamp> parseWordTimestamps(Object? value) => [
+/// Parses a `word_timestamps` frame field. Pass the frame's [text] and
+/// [originalText] so every word carries them.
+List<WordTimestamp> parseWordTimestamps(
+  Object? value, {
+  String? text,
+  String? originalText,
+}) =>
+    [
       for (final w in asJsonList(value, 'word_timestamps'))
-        WordTimestamp.fromJson(asJsonMap(w, 'word timestamp')),
+        WordTimestamp.fromJson(
+          asJsonMap(w, 'word timestamp'),
+          text: text,
+          originalText: originalText,
+        ),
     ];
 
 /// What one request, turn or context consumed and was charged.
