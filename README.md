@@ -6,7 +6,7 @@ dictionaries and speech enhancement. Pure Dart, so it runs in Flutter apps on
 Android, iOS, macOS, Windows, Linux and the web, and in plain Dart on servers
 and the command line.
 
-Full API documentation: [docs.kugelaudio.com](https://docs.kugelaudio.com).
+Full API documentation: [docs.elbic.com](https://docs.elbic.com).
 
 ## Install
 
@@ -15,7 +15,7 @@ dart pub add kugelaudio      # Dart
 flutter pub add kugelaudio   # Flutter
 ```
 
-Get an API key in the [dashboard](https://www.kugelaudio.com/dashboard).
+Get an API key in the [dashboard](https://www.elbic.com/dashboard).
 
 ## Quickstart
 
@@ -195,7 +195,7 @@ KugelAudio(apiKey: 'YOUR_API_KEY', apiUrl: 'https://tts.example.internal');
 ```
 
 Priority: `apiUrl`, then `region`, then the key prefix, then
-`https://api.kugelaudio.com`. The `eu-` prefix is an SDK feature and is
+`https://api.elbic.com`. The `eu-` prefix is an SDK feature and is
 removed before the key is sent.
 
 ## Errors
@@ -240,7 +240,7 @@ KugelAudio(apiKey: 'YOUR_API_KEY', telemetry: false);
 or with the environment variable `KUGELAUDIO_TELEMETRY=0` (`1` turns it on),
 which overrides the constructor in both directions. In Flutter and web
 builds, pass it at compile time: `--dart-define=KUGELAUDIO_TELEMETRY=0`.
-Details: [SDK diagnostics](https://docs.kugelaudio.com/sdks/telemetry).
+Details: [SDK diagnostics](https://docs.elbic.com/sdks/telemetry).
 
 ## Logging
 

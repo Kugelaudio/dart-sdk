@@ -25,12 +25,16 @@ const String endpointKindHosted = 'hosted';
 /// `custom` for any other endpoint.
 const String endpointKindCustom = 'custom';
 
-/// `hosted` when [apiUrl]'s host ends in `.kugelaudio.com`, else `custom`.
+/// Hosted API domains: elbic, and kugelaudio for clients pinned to the old hosts.
+const List<String> hostedHostSuffixes = ['.elbic.com', '.kugelaudio.com'];
+
+/// `hosted` when [apiUrl]'s host ends in `.elbic.com` or `.kugelaudio.com`,
+/// else `custom`.
 String endpointKindFor(String? apiUrl) {
   if (apiUrl == null || apiUrl.isEmpty) return endpointKindCustom;
   final uri = Uri.tryParse(apiUrl);
   final host = uri?.host.toLowerCase() ?? '';
-  return host.endsWith('.kugelaudio.com')
+  return hostedHostSuffixes.any(host.endsWith)
       ? endpointKindHosted
       : endpointKindCustom;
 }
@@ -67,7 +71,7 @@ class DiagnosticsConfig {
   ///
   /// 1. `KUGELAUDIO_TELEMETRY` in the environment (or a `--dart-define`),
   /// 2. the explicit [telemetry] client option,
-  /// 3. on only when the API host ends in `.kugelaudio.com`.
+  /// 3. on only when the API host ends in `.elbic.com` or `.kugelaudio.com`.
   static DiagnosticsConfig resolve(
     String? apiUrl, {
     bool? telemetry,

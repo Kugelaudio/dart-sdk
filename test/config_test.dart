@@ -75,8 +75,8 @@ void main() {
 
   group('URLs', () {
     test('webSocketUri maps the scheme and carries key and sdk metadata', () {
-      final uri = webSocketUri('https://api.kugelaudio.com', '/ws/tts', 'k1',
-          {'model_id': 'kugel-3.5'});
+      final uri = webSocketUri(
+          'https://api.elbic.com', '/ws/tts', 'k1', {'model_id': 'kugel-3.5'});
       expect(uri.scheme, 'wss');
       expect(uri.path, '/ws/tts');
       expect(uri.queryParameters, {

@@ -6,7 +6,7 @@ version: 0.2.1
 homepage: https://kugelaudio.com
 repository: https://github.com/Kugelaudio/dart-sdk
 issue_tracker: https://github.com/Kugelaudio/dart-sdk/issues
-documentation: https://docs.kugelaudio.com
+documentation: https://docs.elbic.com
 topics:
   - tts
   - text-to-speech

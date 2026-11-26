@@ -3,23 +3,23 @@ import 'platform/platform.dart' as platform;
 import 'version.dart';
 
 /// The canonical, geo-routed API endpoint.
-const String defaultApiUrl = 'https://api.kugelaudio.com';
+const String defaultApiUrl = 'https://api.elbic.com';
 
 /// The direct EU endpoint.
-const String euApiUrl = 'https://api.eu.kugelaudio.com';
+const String euApiUrl = 'https://api.eu.elbic.com';
 
 /// The default TTS model.
 const String defaultModelId = 'kugel-3.5';
 
 /// Where an API key is created or rotated, quoted in authentication errors.
-const String apiKeysUrl = 'https://www.kugelaudio.com/dashboard';
+const String apiKeysUrl = 'https://www.elbic.com/dashboard';
 
 /// Where credits are topped up, quoted in insufficient-credit errors.
-const String billingUrl = 'https://www.kugelaudio.com/dashboard';
+const String billingUrl = 'https://www.elbic.com/dashboard';
 
 /// A deployment region hint.
 ///
-/// Only [eu] has a dedicated endpoint (`api.eu.kugelaudio.com`); [us] and
+/// Only [eu] has a dedicated endpoint (`api.eu.elbic.com`); [us] and
 /// [global] are accepted compatibility hints that use the canonical
 /// geo-routed endpoint.
 enum Region {

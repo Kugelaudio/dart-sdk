@@ -38,7 +38,7 @@ class KugelAudio {
   /// [apiKey] may carry an `eu-` prefix to select the direct EU endpoint
   /// (the prefix is removed before authenticating). The endpoint is
   /// resolved in this order: [apiUrl], [region], the key prefix, then the
-  /// canonical `https://api.kugelaudio.com`. [ttsUrl] overrides the host of
+  /// canonical `https://api.elbic.com`. [ttsUrl] overrides the host of
   /// the TTS WebSockets (default: the API URL).
   ///
   /// [timeout] bounds each HTTP request and each WebSocket opening
@@ -47,7 +47,7 @@ class KugelAudio {
   /// disables them.
   ///
   /// [telemetry] opts in or out of anonymous client-error diagnostics. By
-  /// default they are on only for the hosted `*.kugelaudio.com` API. The
+  /// default they are on only for the hosted `*.elbic.com` (or `*.kugelaudio.com`) API. The
   /// `KUGELAUDIO_TELEMETRY` environment variable (or a `--dart-define` of
   /// the same name) set to `0/false/off/no` or `1/true/on/yes` overrides
   /// this argument. Reports carry error class, failure stage, timings and

@@ -9,7 +9,7 @@ import 'package:test/test.dart';
 
 import 'fake_ws.dart';
 
-const hosted = 'https://api.kugelaudio.com';
+const hosted = 'https://api.elbic.com';
 
 /// A reporter whose deliveries are recorded; [status] answers each one.
 (Diagnostics, List<List<Map<String, Object?>>>) recorder(
@@ -45,10 +45,12 @@ void main() {
       expect(
           DiagnosticsConfig.resolve(hosted, environment: none).enabled, isTrue);
       expect(
-          DiagnosticsConfig.resolve('https://api.eu.kugelaudio.com',
+          DiagnosticsConfig.resolve('https://api.eu.elbic.com',
                   environment: none)
               .endpointKind,
           'hosted');
+      expect(endpointKindFor('https://api.kugelaudio.com'), 'hosted');
+      expect(endpointKindFor('https://elbic.com.evil.example'), 'custom');
       final custom =
           DiagnosticsConfig.resolve('http://localhost:8000', environment: none);
       expect(custom.enabled, isFalse);

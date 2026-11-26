@@ -33,9 +33,9 @@ void main() {
 
     test('defaults are actionable', () {
       expect(AuthenticationException().message,
-          contains('www.kugelaudio.com/dashboard'));
+          contains('www.elbic.com/dashboard'));
       expect(InsufficientCreditsException().message,
-          contains('www.kugelaudio.com/dashboard'));
+          contains('www.elbic.com/dashboard'));
       expect(
           RateLimitException(null, null, null, null, const Duration(seconds: 7))
               .message,
